@@ -5,15 +5,24 @@ import Button from '../Button/Button.jsx'
 import Icone from '../Icone/Icone.jsx'
 import { coresDasTecnologias } from '../../data/tecnologias.js'
 
-function CardProjeto({ titulo, descricao, tecnologias = [] }) {
-  const [curtidas, setCurtidas] = useState(0)
+function CardProjeto({
+  titulo,
+  descricao,
+  tecnologias = [],
+  imagem,
+  repositorio,
+}) {
+  const [curtido, setCurtido] = useState(false)
 
   function curtir() {
-    setCurtidas((atual) => atual + 1)
+    setCurtido((atual) => !atual)
   }
 
   return (
     <Card>
+      {imagem && (
+        <img className="cartao__imagem" src={imagem} alt={`Banner de ${titulo}`} />
+      )}
       <h3>{titulo}</h3>
       <p className="cartao__descricao">{descricao}</p>
       <div className="lista-etiquetas">
@@ -22,15 +31,18 @@ function CardProjeto({ titulo, descricao, tecnologias = [] }) {
         ))}
       </div>
       <div className="cartao__rodape">
-        <Button>Ver projeto</Button>
+        <Button href={repositorio} target="_blank" rel="noreferrer">
+          Ver projeto
+        </Button>
         <button
           type="button"
-          className={curtidas > 0 ? 'curtir curtir--ativo' : 'curtir'}
+          className={curtido ? 'curtir curtir--ativo' : 'curtir'}
           onClick={curtir}
-          aria-label={`Curtir ${titulo}`}
+          aria-label={curtido ? `Descurtir ${titulo}` : `Curtir ${titulo}`}
+          aria-pressed={curtido}
         >
           <Icone nome="coracao" tamanho={18} />
-          {curtidas}
+          {curtido ? 1 : 0}
         </button>
       </div>
     </Card>

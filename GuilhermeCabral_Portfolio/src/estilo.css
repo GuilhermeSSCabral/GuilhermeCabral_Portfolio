@@ -875,6 +875,15 @@ main > .secao:last-child {
   font-weight: 600;
 }
 
+.cartao__imagem {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
 /* .cartao > .botao, .cartao > .lista-etiquetas
    O QUE É: Botões e listas de etiquetas dentro do cartão não esticam: ficam do
    tamanho do conteúdo.

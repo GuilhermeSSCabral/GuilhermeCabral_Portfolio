@@ -7,6 +7,7 @@ export const perfil = {
     habilidades: ['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'React', 'Git'],
     resumo: "Estudante de Desenvolvimento de Sistemas, com conhecimentos em HTML, CSS, JavaScript e Python. Atualmente focado em aprimorar minhas habilidades e desenvolver projetos na área de tecnologia.",
     resumo2: "Estou no 1º ano do Ensino Médio e pretendo aprender inglês para ampliar minhas oportunidades e futuramente trabalhar no exterior.",
+    bio: "Tenho aprendido principalmente colocando a mão na massa: organizo uma ideia, testo caminhos diferentes e ajusto o resultado até ele funcionar bem. Cada projeto é uma oportunidade de descobrir algo novo e construir, aos poucos, minha própria forma de resolver problemas com tecnologia.",
 
     formacao: [
         {
